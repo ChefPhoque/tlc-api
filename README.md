@@ -29,3 +29,4 @@ pytest --cov=app
 | GET | /api/plans | Liste des plans |
 | GET | /api/plans/{code} | Détail d'un plan |
 | POST | /api/quote | Devis : `{"plan": "team", "seats": 12, "billing": "yearly"}` |
+[![CI](https://github.com/ChefPhoque/tlc-api/actions/workflows/ci.yml/badge.svg)](https://github.com/ChefPhoque/tlc-api/actions/workflows/ci.yml)
