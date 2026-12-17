@@ -31,3 +31,17 @@ def test_devis_refuse():
     r = client.post("/api/quote", json={"plan": "starter", "seats": 50})
     assert r.status_code == 400
     assert "limité" in r.json()["detail"]
+
+
+def test_liste_des_promos():
+    r = client.get("/api/promos")
+    assert r.status_code == 200
+    assert [p["code"] for p in r.json()] == ["LANCEMENT10", "PARTENAIRE20"]
+
+
+def test_devis_avec_code_promo():
+    demande = {"plan": "team", "seats": 12, "billing": "yearly", "promo": "LANCEMENT10"}
+    r = client.post("/api/quote", json=demande)
+    assert r.status_code == 200
+    assert r.json()["yearly_total"] == 810.0
+    assert r.json()["promo"] == "LANCEMENT10"
